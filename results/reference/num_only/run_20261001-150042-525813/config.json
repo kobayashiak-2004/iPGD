@@ -1,0 +1,33 @@
+{
+  "random_state": 0,
+  "device": "cpu",
+  "models_dir": "C:\\Users\\kbys_\\Documents\\GitHub\\Tub-attacker\\models",
+  "output_dir": "C:\\Users\\kbys_\\Documents\\GitHub\\Tub-attacker\\experiment_results\\num_only_rounds",
+  "datasets": [
+    "adult",
+    "bank",
+    "german"
+  ],
+  "target_successes": 1000,
+  "attack_steps": 10,
+  "method": "num-only",
+  "alphas": [
+    0.03,
+    0.06,
+    0.12,
+    0.18,
+    0.3
+  ],
+  "max_rounds": [
+    50,
+    100
+  ],
+  "model_call_scope": "step gradient inference and post-update success checks only; excludes baseline prediction, initial/final loss reporting, and backward",
+  "numeric_range": [
+    -3,
+    3
+  ],
+  "threshold": 0.5,
+  "asr_plateau_enabled": false,
+  "duplicate_comparison": "exact full-feature equality after every internal update"
+}

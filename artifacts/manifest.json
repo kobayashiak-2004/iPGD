@@ -1,0 +1,587 @@
+{
+  "source_commit": "e7b16cf9abe4357c8067eeec193bbd5b584fe2cb",
+  "source_status": " M naive_attack.py\n M run_num_only_rounds.py\n M tests/test_num_only_rounds.py\n",
+  "copies": [
+    {
+      "source": "requirements.txt",
+      "destination": "requirements.txt",
+      "sha256": "debd8bf538d48bbd75eb5c96ef38d8645f22b3d44fdb651f2fbc635ac5eafe50"
+    },
+    {
+      "source": "models/adult_model.pt",
+      "destination": "artifacts/models/adult_model.pt",
+      "sha256": "9ce6750374e52011a0e9aca88bb2d69e84bd10bd2fc3f460e87d90da0c0e8b86"
+    },
+    {
+      "source": "models/adult_preprocessor.joblib",
+      "destination": "artifacts/models/adult_preprocessor.joblib",
+      "sha256": "dd687d4ba3fa5f2ffae21d369dc5ecedf33503cef60811495e5c1858c09f96e3"
+    },
+    {
+      "source": "models/adult_label_encoder.joblib",
+      "destination": "artifacts/models/adult_label_encoder.joblib",
+      "sha256": "595e6766e99cf55eb57ec5548e49f4f795e91207de70e17b936ab0dc7e56eab7"
+    },
+    {
+      "source": "models/bank_model.pt",
+      "destination": "artifacts/models/bank_model.pt",
+      "sha256": "2437bd70f42243fe99acb30b934a364bbef6f530b83309a8f1a203e76c31e187"
+    },
+    {
+      "source": "models/bank_preprocessor.joblib",
+      "destination": "artifacts/models/bank_preprocessor.joblib",
+      "sha256": "259a2d2408d109e6d37b8a003d430cf1747091e75d0c57867b33c01992dacc61"
+    },
+    {
+      "source": "models/bank_label_encoder.joblib",
+      "destination": "artifacts/models/bank_label_encoder.joblib",
+      "sha256": "58a6daf518b6fb89c0f8df07a729b86da7825a83aec298a077c67554ea166213"
+    },
+    {
+      "source": "models/german_model.pt",
+      "destination": "artifacts/models/german_model.pt",
+      "sha256": "de01fac4feb5fd9c8f9f2ed0ea7819cb23a76aed2e46e59d6a21e17945ee7dcc"
+    },
+    {
+      "source": "models/german_preprocessor.joblib",
+      "destination": "artifacts/models/german_preprocessor.joblib",
+      "sha256": "45fcd07740861ce35915a6675145807146b2da701ee7115db855899af36f8694"
+    },
+    {
+      "source": "models/german_label_encoder.joblib",
+      "destination": "artifacts/models/german_label_encoder.joblib",
+      "sha256": "1003f6368c4943e332c00c42151408aab5d5a9bcd7002b2f7e3a1a785c019775"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/inputs.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/inputs.pt",
+      "sha256": "d49b48e2b9937d8f9ba440e449a48b67795b64feb34be4df22853804570e141e"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/samples.csv",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/samples.csv",
+      "sha256": "58e49de795dbd14a6b14dfa75a7f4e52d38bbf79e3bf27e3c5d3d40c8ad411c8"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.03_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.03_rounds_100.pt",
+      "sha256": "2361691981b9718e5fc88a497c2d248ace56d15893284dd440d0a7de0e0a256c"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.03_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.03_rounds_50.pt",
+      "sha256": "8cc30f064a4679b18ea977c8151765453e403c5d6d11d51f2990e999a7a95d97"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.06_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.06_rounds_100.pt",
+      "sha256": "30fd63ef20f50783667f0ad4631a90c9c57a5a0c8f0f1931af2dc834643bf253"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.06_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.06_rounds_50.pt",
+      "sha256": "c407fe07a69ce33878c7eb9a91976754e6ee09fdbcf06fcf1ce6426d4b2edf3f"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.12_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.12_rounds_100.pt",
+      "sha256": "5d0eb7af10f0840222cc411b066a7e27b25861144a84bc0851a74446f3bf8136"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.12_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.12_rounds_50.pt",
+      "sha256": "e750f1486fab0de630fac0c6d038517ed868db9503d64eb26e387191b7398643"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.18_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.18_rounds_100.pt",
+      "sha256": "2ba15742e60db7431863b9d05e48bffe59287bc071d5131bfbcd15080dfcf23f"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.18_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.18_rounds_50.pt",
+      "sha256": "f98b00ac0d250dbc5f8f853c7fcbc5261ab3eff5456b7153fd72e667cded7cb6"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.3_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.3_rounds_100.pt",
+      "sha256": "36f524f43ee11f2847ee3786a15e1826c47a5188a428ac54928bcd8208731201"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/states_alpha_0.3_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/states_alpha_0.3_rounds_50.pt",
+      "sha256": "11fe01034c976dee8ecd11e9f51ce58b3e65e5ff263f64e5f24d1b859e296e1c"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/adult/summary.csv",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/adult/summary.csv",
+      "sha256": "e27aa4224872e1ab54911622ecb49da025b7ea998382ebedb3edb37234274358"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/inputs.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/inputs.pt",
+      "sha256": "a43a123785cc2c13883fe881fa52b6a812554c19b2f2d657121e954d33f82290"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/samples.csv",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/samples.csv",
+      "sha256": "e1f050fd066ff048e49cbfbfe07516799ec508436071792513d28af8ad96c474"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.03_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.03_rounds_100.pt",
+      "sha256": "673870a663d3b6852ed047a3ee730ffb1b54520dbe41e23b1fc8c3dcc9fbaafe"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.03_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.03_rounds_50.pt",
+      "sha256": "7dae5d096b2fac974c8e87f717e34a9ccf3e737f4b3772c7be0a205df951a5aa"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.06_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.06_rounds_100.pt",
+      "sha256": "1e5379d7760cc7ca3190bb2afe3678ddafd9c1a394eead6465bc266e5a040a39"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.06_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.06_rounds_50.pt",
+      "sha256": "3387626c07166a19ee019f78c4ab555c16f6e2c50663e4a4acca7bee8b48f258"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.12_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.12_rounds_100.pt",
+      "sha256": "c8ed3a639dbf4c1c74e204ecb9c79280556457ab6f5da4e96d49c4927c3dc511"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.12_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.12_rounds_50.pt",
+      "sha256": "1151d9040ad4bbf6261c961eab187b3579e4a72ad004305c7526aebfefb9386f"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.18_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.18_rounds_100.pt",
+      "sha256": "419729113e583c52ead8f980e2cf564fb98b2dba4598699d0fcc2468fd369b06"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.18_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.18_rounds_50.pt",
+      "sha256": "d498dafaa8c70e00845f2c395c3014f0100a91bae04154137452e7729db2fb51"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.3_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.3_rounds_100.pt",
+      "sha256": "1b14953f8830683a4c67bf4c2ed8c8334207227bad2187f1b2752a6a448cd441"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/states_alpha_0.3_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/states_alpha_0.3_rounds_50.pt",
+      "sha256": "2d609e8bcd9c13a1e09ee829ec58a34f0f11ce4f6759ce4fde470bdaafbb7a76"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/bank/summary.csv",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/bank/summary.csv",
+      "sha256": "2ab35f26fdd6e51263d6951d46cfc47b5ad627523b6ea5b26aeb08ea81d2fc56"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/config.json",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/config.json",
+      "sha256": "d2fde0cc8c970dc9557762c25f93ba1c9c6950656f83a4b777a31240a4e5ab7c"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/inputs.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/inputs.pt",
+      "sha256": "db66993e151505f28be284509413d6f0d332a264924f3748f13a3b4046a8c40c"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/samples.csv",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/samples.csv",
+      "sha256": "9b2e21b721199730df60be40d824f39f5eb1a09a922bbc188d3a3329fc050bb9"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.03_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.03_rounds_100.pt",
+      "sha256": "ddfc95d935064d0516ca44b7d66bb3156e55020fdec528aed40396176b138a72"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.03_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.03_rounds_50.pt",
+      "sha256": "71e27dbf454b7dc2b6250c9e79a08b80325301b2d05a83916066c59c272ba423"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.06_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.06_rounds_100.pt",
+      "sha256": "a3f7f7efe594f6ba725c09fd744bbf7b166f5cb4e8d2035fb89641ee96a96054"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.06_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.06_rounds_50.pt",
+      "sha256": "b31bba13859966b0befaabc55c34c80e4548096d673dc1bd0edf5a58101cd377"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.12_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.12_rounds_100.pt",
+      "sha256": "2b1d2707814322daedaa9ced989282e8a1b3033f58bbe24654d36606b34b0cdd"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.12_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.12_rounds_50.pt",
+      "sha256": "7c24bc10db94f221165c51fba1d960a79dfa5d901019853f78742573209fa4a7"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.18_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.18_rounds_100.pt",
+      "sha256": "7404d2693c3b31fd66d0337d5499b27496f80fe1347a9bf9b7dc3e4354910301"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.18_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.18_rounds_50.pt",
+      "sha256": "e5395647ef0f926602525ca85d612a7af93da96a9fb834d24701be719fd772e7"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.3_rounds_100.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.3_rounds_100.pt",
+      "sha256": "ebb2de43ac1f24e397d51de36ba3a5ea189eefd51eac7f3c207bee4fce87eb5e"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/states_alpha_0.3_rounds_50.pt",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/states_alpha_0.3_rounds_50.pt",
+      "sha256": "a021679243ce10a2cfff5678be26e59093cf0d0d1c734fee229e620c2b44908a"
+    },
+    {
+      "source": "experiment_results/num_only_rounds/run_20261001-150042-525813/german/summary.csv",
+      "destination": "results/reference/num_only/run_20261001-150042-525813/german/summary.csv",
+      "sha256": "2a879fe1f7f8f7f65601df4cb95ef6158df1d63e3429475540bd1a14a04bd15b"
+    },
+    {
+      "source": "experiment_results/sparse_sweep/run_20260929-103416-765044/adult/summary.csv",
+      "destination": "results/reference/sparse_sweep/run_20260929-103416-765044/adult/summary.csv",
+      "sha256": "38fb7478b0793c43a2c51ef3810d5a7b316c63bba294a9d60acd3e5176223019"
+    },
+    {
+      "source": "experiment_results/sparse_sweep/run_20260929-103416-765044/adult/trials.csv",
+      "destination": "results/reference/sparse_sweep/run_20260929-103416-765044/adult/trials.csv",
+      "sha256": "f9eb04d423ad8aa1d55218f6a32a4394b55f614b1f4217d70f5729f4b13ffc41"
+    },
+    {
+      "source": "experiment_results/sparse_sweep/run_20260929-103416-765044/bank/summary.csv",
+      "destination": "results/reference/sparse_sweep/run_20260929-103416-765044/bank/summary.csv",
+      "sha256": "1c731cfee4a3da7bf142dbcdf994ad357eef4aa5acd7bf5567f211e897be339b"
+    },
+    {
+      "source": "experiment_results/sparse_sweep/run_20260929-103416-765044/bank/trials.csv",
+      "destination": "results/reference/sparse_sweep/run_20260929-103416-765044/bank/trials.csv",
+      "sha256": "77844fd8dd88ef8571340f1ea9ae77d7e2975811265d6ebd3e84fda7e2fc85d6"
+    },
+    {
+      "source": "experiment_results/sparse_sweep/run_20260929-103416-765044/german/summary.csv",
+      "destination": "results/reference/sparse_sweep/run_20260929-103416-765044/german/summary.csv",
+      "sha256": "d8f63e7f44e681db0cf7294e3f9d8e3c554d9764983a2ca68635b9adc8536f07"
+    },
+    {
+      "source": "experiment_results/sparse_sweep/run_20260929-103416-765044/german/trials.csv",
+      "destination": "results/reference/sparse_sweep/run_20260929-103416-765044/german/trials.csv",
+      "sha256": "b1d9f9fc6fac04a29fa8c0b7c668e91233f76b844171bcba4a1ea5219580a525"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/1461.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/1461.gz",
+      "sha256": "5da77831c230b2035fc84223dceacd937dba1110c6af6dd10add7fcce75e5a1f"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/1590.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/1590.gz",
+      "sha256": "4ee98cf400aa2d11df59d086d2240522d1d48ee6ea441d5adbe6dc72d5c4b524"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/31.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/31.gz",
+      "sha256": "e4fb7b0266702b17be234e2b06a16ad7740759e4a1d1d0bc8e20025ef4cd165d"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/features/1461.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/features/1461.gz",
+      "sha256": "3ed0e8926182458545d729d049062a35a99e5ffdd4c8c8ee9a52453579fed022"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/features/1590.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/features/1590.gz",
+      "sha256": "f3ee546c826db5e452d85a6d815a215564040cd165eebbb96361916a8c1c1b37"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/features/31.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/features/31.gz",
+      "sha256": "1b277a5e11611479b13208ffb2b01fb05084d44c6d94940555d85840ca2fe81c"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/qualities/1461.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/qualities/1461.gz",
+      "sha256": "c562a684e85fb4a973d9777fda41d0899b249df71c14d235853a5504090fba58"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/qualities/1590.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/qualities/1590.gz",
+      "sha256": "a2d4338fdb4ea16ddcdb669f7bb7cb3d5ece38c1ed309d2a53689d0842a3f9c4"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/api/v1/json/data/qualities/31.gz",
+      "destination": "data/openml_cache/openml/openml.org/api/v1/json/data/qualities/31.gz",
+      "sha256": "903a54c3469d7520942f862bb078f70ce9b346a5c560e149359a1d2973fd3ed2"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/data/v1/download/1586218/bank-marketing.arff.gz",
+      "destination": "data/openml_cache/openml/openml.org/data/v1/download/1586218/bank-marketing.arff.gz",
+      "sha256": "9337b4ba9cfdb99707a95f2af8508c102add2a12bde0b70f76187252d6091d2d"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/data/v1/download/1595261/adult.arff.gz",
+      "destination": "data/openml_cache/openml/openml.org/data/v1/download/1595261/adult.arff.gz",
+      "sha256": "bd3946bc53d0fd3274f5bf6a0ffb014bbb4cde99243affc196734fc99a3bb0e5"
+    },
+    {
+      "source": ".sklearn_data/openml/openml.org/data/v1/download/31/credit-g.arff.gz",
+      "destination": "data/openml_cache/openml/openml.org/data/v1/download/31/credit-g.arff.gz",
+      "sha256": "a42c7d580d3415586b230a4315c118c93d787aaf2a145d0fd81e7e3efeb85be1"
+    }
+  ],
+  "code_mapping": [
+    {
+      "source": "modeltrainning.py",
+      "destination": "src/ipgd/data.py",
+      "source_sha256": "626e1f14aaf33eb7f0fdedcc80b8363d840ee0cf4cab4da46671691319831c38",
+      "definitions": [
+        "load_openml_dataset"
+      ],
+      "destination_sha256": "3d421f73b87901e57a81686d92c9079a9aeaabc111e78f34219b85400ecddf5b"
+    },
+    {
+      "source": "binarychecker.py",
+      "destination": "src/ipgd/data.py",
+      "source_sha256": "840c5a586138b3190e852bb76de0696c0667a1721756d0c0bff790542b494b79",
+      "definitions": [
+        "extract_rows_from_training_split",
+        "extract_dataset_split"
+      ],
+      "destination_sha256": "3d421f73b87901e57a81686d92c9079a9aeaabc111e78f34219b85400ecddf5b"
+    },
+    {
+      "source": "modeltrainning.py",
+      "destination": "src/ipgd/preprocessing.py",
+      "source_sha256": "626e1f14aaf33eb7f0fdedcc80b8363d840ee0cf4cab4da46671691319831c38",
+      "definitions": [
+        "make_onehot_encoder",
+        "split_columns",
+        "encode_target",
+        "build_preprocessor"
+      ],
+      "destination_sha256": "b021f55c9a6d2f5e98beba003558451c784516070006469d8e7b975d1f3f47d2"
+    },
+    {
+      "source": "binarychecker.py",
+      "destination": "src/ipgd/preprocessing.py",
+      "source_sha256": "840c5a586138b3190e852bb76de0696c0667a1721756d0c0bff790542b494b79",
+      "definitions": [
+        "to_numpy",
+        "preprocess_rows"
+      ],
+      "destination_sha256": "b021f55c9a6d2f5e98beba003558451c784516070006469d8e7b975d1f3f47d2"
+    },
+    {
+      "source": "gradient_attack.py",
+      "destination": "src/ipgd/preprocessing.py",
+      "source_sha256": "9cc425f9b55a57e4d90490205d948875b970a709f8256d2fe49d67e4bff8aac0",
+      "definitions": [
+        "OneHotGroup",
+        "get_onehot_encoder",
+        "build_feature_layout"
+      ],
+      "destination_sha256": "b021f55c9a6d2f5e98beba003558451c784516070006469d8e7b975d1f3f47d2"
+    },
+    {
+      "source": "modeltrainning.py",
+      "destination": "src/ipgd/models.py",
+      "source_sha256": "626e1f14aaf33eb7f0fdedcc80b8363d840ee0cf4cab4da46671691319831c38",
+      "definitions": [
+        "DNN",
+        "save_artifacts"
+      ],
+      "destination_sha256": "3e7cad0c6fea95fbd7712419358496420001eea5b70e95903b44b477e8fe32b5"
+    },
+    {
+      "source": "binarychecker.py",
+      "destination": "src/ipgd/models.py",
+      "source_sha256": "840c5a586138b3190e852bb76de0696c0667a1721756d0c0bff790542b494b79",
+      "definitions": [
+        "load_saved_artifacts"
+      ],
+      "destination_sha256": "3e7cad0c6fea95fbd7712419358496420001eea5b70e95903b44b477e8fe32b5"
+    },
+    {
+      "source": "naive_attack.py",
+      "destination": "src/ipgd/metrics.py",
+      "source_sha256": "f4d31da8e8548764954fa311ec3d70a6662b1dd9f8f9686ea7c3e9c6da861437",
+      "definitions": [
+        "_attribute_l0"
+      ],
+      "destination_sha256": "8c962219cd1a71dbbf7e5051f59f1d806e6d536bab636a185709587cc3056aea"
+    },
+    {
+      "source": "experiments/sparse_sweep.py",
+      "destination": "src/ipgd/metrics.py",
+      "source_sha256": "5105292876d110208bcd83c78388c4cba8b1ef379f61c264f35802f3906c6169",
+      "definitions": [
+        "attribute_changes"
+      ],
+      "destination_sha256": "8c962219cd1a71dbbf7e5051f59f1d806e6d536bab636a185709587cc3056aea"
+    },
+    {
+      "source": "naive_attack.py",
+      "destination": "src/ipgd/io.py",
+      "source_sha256": "f4d31da8e8548764954fa311ec3d70a6662b1dd9f8f9686ea7c3e9c6da861437",
+      "definitions": [
+        "create_unique_results_dir"
+      ],
+      "destination_sha256": "95b346327fc01882d64df82b7773da24d6df0472ad09566c7015c973dc565fed"
+    },
+    {
+      "source": "gradient_attack.py",
+      "destination": "src/ipgd/ipgd_attack/gradient.py",
+      "source_sha256": "9cc425f9b55a57e4d90490205d948875b970a709f8256d2fe49d67e4bff8aac0",
+      "definitions": [
+        "AttackChoice",
+        "predict_probabilities",
+        "binary_from_probabilities",
+        "bce_loss_by_row",
+        "best_categorical_choice",
+        "best_numeric_choice",
+        "choose_attack_update",
+        "apply_attack_choice",
+        "constrained_gradient_attack"
+      ],
+      "destination_sha256": "797e048a81899e948739a78375a20896662a90343e84e5f05119e277094374b3"
+    },
+    {
+      "source": "naive_attack.py",
+      "destination": "src/ipgd/ipgd_attack/num_only.py",
+      "source_sha256": "f4d31da8e8548764954fa311ec3d70a6662b1dd9f8f9686ea7c3e9c6da861437",
+      "definitions": [
+        "AttackMethod"
+      ],
+      "destination_sha256": "dda5bb9dd5003986259498d94456ca213ebae97e6774e814923f09a426f3bbe5"
+    },
+    {
+      "source": "naive_attack.py",
+      "destination": "src/ipgd/ipgd_attack/num_only.py",
+      "source_sha256": "f4d31da8e8548764954fa311ec3d70a6662b1dd9f8f9686ea7c3e9c6da861437",
+      "definitions": [
+        "_best_categorical_choice",
+        "_best_numeric_choice",
+        "choose_method_update",
+        "measure_method_gradient_maxima",
+        "inspect_onehot_gradient_groups",
+        "_apply_choice",
+        "validate_constraints",
+        "prepare_constrained_input",
+        "run_method_attack"
+      ],
+      "destination_sha256": "dda5bb9dd5003986259498d94456ca213ebae97e6774e814923f09a426f3bbe5"
+    },
+    {
+      "source": "attacks/tabpgd.py",
+      "destination": "src/ipgd/cafa_attack/tabpgd.py",
+      "source_sha256": "625110287738f4d014e966b7ff18b3591bf50b3b837261df743f7b7d1dfcd9fb",
+      "definitions": null,
+      "destination_sha256": "7273cdef820ef501c0b80849a0220217cc17004393ded8599f14a1b844b011e5"
+    },
+    {
+      "source": "attacks/sparse_tabpgd.py",
+      "destination": "src/ipgd/cafa_attack/sparse_tabpgd.py",
+      "source_sha256": "36695e2223fcda3aa1b5f1774216e357331ad354e0589b7d1fd51dc2f328669b",
+      "definitions": null,
+      "destination_sha256": "cdab3e06358aec7f48c874b50d552c8c0c288b3d76a57d0f419151fade5a4e45"
+    },
+    {
+      "source": "attacks/measurement.py",
+      "destination": "src/ipgd/cafa_attack/measurement.py",
+      "source_sha256": "6755e91e7761b554cacfb1635c332d12ad9fc5f64070ef7baccf640475a380ac",
+      "definitions": null,
+      "destination_sha256": "d0211fbc3ca013d1c9701353439b0ca27b8f55e2d8a80257422127082719325e"
+    },
+    {
+      "source": "experiments/experiment.py",
+      "destination": "src/ipgd/synthetic.py",
+      "source_sha256": "99b6a01fdc41add4c1d3d40c53be14cc583962c188db45aec78a4435c77b616a",
+      "definitions": [
+        "build_structure_constraints"
+      ],
+      "destination_sha256": "babc4e4bf48343c92c1fdca990dbfcdf30c40cc40a13766cd9a23f3679109216"
+    },
+    {
+      "source": "run_num_only_rounds.py",
+      "destination": "experiments/run_num_only.py",
+      "source_sha256": "0de301a4b6501fa961aeb3b809f334954f87bc9d98436490f1b13365f3bf5ee8",
+      "definitions": null,
+      "destination_sha256": "1ffbe936d9857db4ae3cf64beb15cb16b72a165dd12a64d31ef6bf8a805431f6"
+    },
+    {
+      "source": "experiments/sparse_sweep.py",
+      "destination": "experiments/run_sparse_sweep.py",
+      "source_sha256": "5105292876d110208bcd83c78388c4cba8b1ef379f61c264f35802f3906c6169",
+      "definitions": null,
+      "destination_sha256": "5a2d9c412bbbc4e9d325d99cb9753c2e10977d63afda422e65683400588dec2f"
+    },
+    {
+      "source": "modeltrainning.py",
+      "destination": "experiments/train_models.py",
+      "source_sha256": "626e1f14aaf33eb7f0fdedcc80b8363d840ee0cf4cab4da46671691319831c38",
+      "definitions": [
+        "train"
+      ],
+      "destination_sha256": "c3794f34178516253a1d6706d877c8519ed049a13dcc67a57af5d60bc653c91b"
+    },
+    {
+      "source": "train_all_datasets.py",
+      "destination": "experiments/train_models.py",
+      "source_sha256": "6066242f8dd0e9819356c637356bc45f4d4bfa9b597208c9b674276740146395",
+      "definitions": [
+        "train_all_datasets",
+        "parse_args"
+      ],
+      "destination_sha256": "c3794f34178516253a1d6706d877c8519ed049a13dcc67a57af5d60bc653c91b"
+    },
+    {
+      "source": "tests/test_num_only_rounds.py",
+      "destination": "tests/test_num_only.py",
+      "source_sha256": "b8c9a1615baac7290abcf2e21489766a7c436f039ca65c90cfddcd35eb941e0d",
+      "definitions": null,
+      "destination_sha256": "d0739f5975c0d157e7b0396f3f321aaa221bad99a106fc2e6f61c13793a5196f"
+    },
+    {
+      "source": "tests/test_sparse_sweep.py",
+      "destination": "tests/test_sparse_sweep.py",
+      "source_sha256": "e078989d8309ef11ada6f700a7a3475cdefd12b78ced5bd6cecd80193a491e64",
+      "definitions": null,
+      "destination_sha256": "a2420020c3d29ac5149e8b442c56c30790099f5f62bacd073d5633ccb1afc08a"
+    },
+    {
+      "source": "tests/test_naive_attack.py",
+      "destination": "tests/test_attack_selection.py",
+      "source_sha256": "cbcf76715ab586d6009f269d655fbae9cbb35740c993fdfd13ddf451cfc3210c",
+      "definitions": null,
+      "destination_sha256": "e123e004335eb569c5161f5510aecc373d5e64515893b3a7ccc049ba3db06d06"
+    },
+    {
+      "source": "tests/test_gradient_attack.py",
+      "destination": "tests/test_gradient.py",
+      "source_sha256": "3466b7bd5f5cdf18b83d36690423680d9a66c1fb3b040bed667336ac78f1b42e",
+      "definitions": null,
+      "destination_sha256": "d433097ccd20154c807b07acc8e2d8aa74967d92cf7cd70a743648107980a570"
+    },
+    {
+      "source": "configs/datasets.json",
+      "destination": "configs/datasets.json",
+      "source_sha256": "db4692c59f05881e55e412f4d220878645ce9661637a5c77b6f1f732a8041cb6",
+      "definitions": null,
+      "destination_sha256": "cf69ad7928c67fc064cb426793f0a7397c70b49710074dd32133fe83de53d562"
+    }
+  ]
+}

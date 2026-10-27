@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "description": "Dataset configuration for models trained by modeltrainning.py.",
+  "source": {
+    "provider": "OpenML",
+    "loader": "ipgd.data.load_openml_dataset",
+    "as_frame": true,
+    "return_X_y": true,
+    "data_home": "data/openml_cache"
+  },
+  "training": {
+    "script": "experiments/train_models.py",
+    "all_datasets_script": "experiments/train_models.py",
+    "task": "binary_classification",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": true
+    },
+    "default_hyperparameters": {
+      "epochs": 20,
+      "batch_size": 64,
+      "learning_rate": 0.001
+    },
+    "preprocessing": {
+      "numerical": [
+        "SimpleImputer(strategy='median')",
+        "StandardScaler()"
+      ],
+      "categorical": [
+        "SimpleImputer(strategy='most_frequent')",
+        "OneHotEncoder(handle_unknown='ignore')"
+      ]
+    },
+    "model": {
+      "type": "DNN",
+      "linear_layer_count": 6,
+      "hidden_dims": [
+        128,
+        64,
+        32,
+        16,
+        8
+      ],
+      "layers": [
+        "Linear(input_dim, 128)",
+        "ReLU()",
+        "Dropout(0.2)",
+        "Linear(128, 64)",
+        "ReLU()",
+        "Dropout(0.2)",
+        "Linear(64, 32)",
+        "ReLU()",
+        "Dropout(0.2)",
+        "Linear(32, 16)",
+        "ReLU()",
+        "Dropout(0.2)",
+        "Linear(16, 8)",
+        "ReLU()",
+        "Dropout(0.2)",
+        "Linear(8, 1)"
+      ],
+      "loss": "BCEWithLogitsLoss",
+      "optimizer": "Adam"
+    }
+  },
+  "datasets": {
+    "adult": {
+      "openml_data_id": 1590,
+      "input_dim": 105,
+      "target_classes": [
+        "<=50K",
+        ">50K"
+      ],
+      "categorical_columns": [
+        "workclass",
+        "education",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "native-country"
+      ],
+      "numerical_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ],
+      "artifacts": {
+        "model": "artifacts/models/adult_model.pt",
+        "preprocessor": "artifacts/models/adult_preprocessor.joblib",
+        "label_encoder": "artifacts/models/adult_label_encoder.joblib"
+      }
+    },
+    "bank": {
+      "openml_data_id": 1461,
+      "input_dim": 51,
+      "target_classes": [
+        "1",
+        "2"
+      ],
+      "categorical_columns": [
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V7",
+        "V8",
+        "V9",
+        "V11",
+        "V16"
+      ],
+      "numerical_columns": [
+        "V1",
+        "V6",
+        "V10",
+        "V12",
+        "V13",
+        "V14",
+        "V15"
+      ],
+      "artifacts": {
+        "model": "artifacts/models/bank_model.pt",
+        "preprocessor": "artifacts/models/bank_preprocessor.joblib",
+        "label_encoder": "artifacts/models/bank_label_encoder.joblib"
+      }
+    },
+    "german": {
+      "openml_data_id": 31,
+      "input_dim": 61,
+      "target_classes": [
+        "bad",
+        "good"
+      ],
+      "categorical_columns": [
+        "checking_status",
+        "credit_history",
+        "purpose",
+        "savings_status",
+        "employment",
+        "personal_status",
+        "other_parties",
+        "property_magnitude",
+        "other_payment_plans",
+        "housing",
+        "job",
+        "own_telephone",
+        "foreign_worker"
+      ],
+      "numerical_columns": [
+        "duration",
+        "credit_amount",
+        "installment_commitment",
+        "residence_since",
+        "age",
+        "existing_credits",
+        "num_dependents"
+      ],
+      "artifacts": {
+        "model": "artifacts/models/german_model.pt",
+        "preprocessor": "artifacts/models/german_preprocessor.joblib",
+        "label_encoder": "artifacts/models/german_label_encoder.joblib"
+      }
+    }
+  }
+}
