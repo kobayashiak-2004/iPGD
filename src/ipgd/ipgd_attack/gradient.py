@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import torch
+from ipgd.constraints import clip_to_cost, cost_reference
 import torch.nn.functional as F
 from ipgd.preprocessing import OneHotGroup, build_feature_layout
 
@@ -132,10 +133,19 @@ def constrained_gradient_attack(
     steps,
     numeric_step,
     numeric_clip,
+    epsilon=3.0,
+    reference_tensor=None,
 ):
     target_binary = initial_binary.detach().float().view(-1)
     original_tensor = original_tensor.detach()
+    reference = cost_reference(original_tensor, reference_tensor, numerical_indices,
+                               numeric_clip, epsilon)
     attacked_tensor = original_tensor.clone()
+    attacked_tensor[:, numerical_indices] = attacked_tensor[:, numerical_indices].clamp(
+        -numeric_clip, numeric_clip)
+    for row_index in range(len(attacked_tensor)):
+        attacked_tensor[row_index] = clip_to_cost(
+            attacked_tensor[row_index], reference[row_index], epsilon, numerical_indices)
     row_count = attacked_tensor.shape[0]
 
     successful = torch.zeros(row_count, dtype=torch.bool, device=attacked_tensor.device)
@@ -193,6 +203,7 @@ def constrained_gradient_attack(
                 if choice is None:
                     continue
 
+                previous = attacked_tensor[row_index].clone()
                 apply_attack_choice(
                     attacked_tensor=attacked_tensor,
                     row_index=row_index,
@@ -200,6 +211,11 @@ def constrained_gradient_attack(
                     numeric_step=numeric_step,
                     numeric_clip=numeric_clip,
                 )
+                attacked_tensor[row_index] = clip_to_cost(
+                    attacked_tensor[row_index], reference[row_index], epsilon, numerical_indices
+                )
+                if torch.equal(previous, attacked_tensor[row_index]):
+                    continue
                 update_count[row_index] += 1
                 if choice.kind == "categorical":
                     categorical_updates[row_index] += 1

@@ -1,6 +1,7 @@
 import json
 from dataclasses import dataclass
 import torch
+from ipgd.constraints import clip_to_cost, cost_reference
 from ipgd.ipgd_attack.gradient import AttackChoice, bce_loss_by_row, binary_from_probabilities, predict_probabilities
 
 
@@ -369,6 +370,8 @@ def run_method_attack(
     gradient_tolerance=0.0,
     stop_on_state=None,
     model_call_observer=None,
+    epsilon=3.0,
+    reference_tensor=None,
 ):
     """Attack a batch, optionally stopping rows via stop_on_state(row, state).
 
@@ -376,13 +379,21 @@ def run_method_attack(
     stop that row as a failure. Its history may persist across attack calls.
     model_call_observer receives gradient/success_check events for step inference
     only, excluding the initial and final loss reporting calls.
+    Numeric updates are range-clipped, then projected within epsilon of
+    reference_tensor (the original input by default). Preserve this reference
+    across repeated calls; one-hot categories have no numeric cost constraint.
     """
     if isinstance(method, str):
         method = ATTACK_METHODS[method]
 
     model.eval()
     original_tensor = original_tensor.detach()
-    attacked = original_tensor.clone()
+    reference = cost_reference(original_tensor, reference_tensor, numerical_indices,
+                               numeric_clip, epsilon)
+    attacked = prepare_constrained_input(original_tensor, numerical_indices, numeric_clip)
+    for row_index in range(len(attacked)):
+        attacked[row_index] = clip_to_cost(attacked[row_index], reference[row_index],
+                                          epsilon, numerical_indices)
     targets = initial_binary.detach().float().view(-1)
     row_count = len(attacked)
     device = attacked.device
@@ -460,9 +471,12 @@ def run_method_attack(
                     stalled[row_index] = True
                     continue
 
-                changed = _apply_choice(
-                    attacked[row_index], choice, numeric_step, numeric_clip
+                previous = attacked[row_index].clone()
+                _apply_choice(attacked[row_index], choice, numeric_step, numeric_clip)
+                attacked[row_index] = clip_to_cost(
+                    attacked[row_index], reference[row_index], epsilon, numerical_indices
                 )
+                changed = not torch.equal(previous, attacked[row_index])
                 if stop_on_state is not None and stop_on_state(row_index, attacked[row_index]):
                     stalled[row_index] = True
                 if not changed:

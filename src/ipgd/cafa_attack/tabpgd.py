@@ -12,6 +12,8 @@ from numbers import Integral
 
 import torch
 
+from ipgd.constraints import clip_to_cost
+
 from ipgd.ipgd_attack.gradient import (
     bce_loss_by_row,
     binary_from_probabilities,
@@ -55,14 +57,6 @@ def clip_to_range(x_adv, numeric_features=None):
     return prepare_constrained_input(x_adv.unsqueeze(0), indices, 3.0).squeeze(0)
 
 
-def clip_to_cost(x_adv, x, epsilon, numeric_features=None):
-    """Bound numeric perturbations relative to x, without clipping one-hot bits."""
-    indices = list(range(x.numel())) if numeric_features is None else list(numeric_features)
-    result = x_adv.detach().clone()
-    result[indices] = torch.maximum(
-        torch.minimum(result[indices], x[indices] + epsilon), x[indices] - epsilon
-    )
-    return result
 
 
 def _validate_vector(x, numeric_features, onehot_groups):

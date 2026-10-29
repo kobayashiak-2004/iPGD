@@ -69,6 +69,7 @@ def evaluate_condition(model, inputs, baselines, numeric, groups, alpha, max_rou
                 initial_binary=baselines[input_id:input_id + 1], threshold=0.5,
                 numerical_indices=numeric, onehot_groups=groups, steps=1,
                 numeric_step=alpha, numeric_clip=3.0, method=method,
+                epsilon=3.0, reference_tensor=inputs[input_id:input_id + 1],
                 stop_on_state=histories[input_id],
                 model_call_observer=count_model_call,
             )
@@ -118,6 +119,8 @@ def run_experiment(args):
     config.update(method="num-only", alphas=ALPHAS, max_rounds=ROUND_LIMITS,
                   model_call_scope="step gradient inference and post-update success checks only; excludes baseline prediction, initial/final loss reporting, and backward",
                   numeric_range=[-3, 3], threshold=0.5, asr_plateau_enabled=False,
+                  epsilon=3.0, cost_reference="original input before all rounds",
+                  cost_scope="numeric attributes only", clip_order=["range", "cost"],
                   duplicate_comparison="exact full-feature equality after every internal update")
     (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     torch.manual_seed(args.random_state)
